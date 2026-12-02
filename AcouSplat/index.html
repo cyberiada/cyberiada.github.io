@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AcouSplat — Supplementary Material</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>AcouSplat: Feed-Forward Acoustic Gaussian Fields<br>for Novel-View Binaural Synthesis</h1>
+    <p class="headphones"><span class="hp-icon" aria-hidden="true"></span>Please use headphones: all audio on this page is binaural (left / right ear).</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a href="#method">Method</a>
+    <a href="#listen">Listening comparisons</a>
+    <a href="#walk">Moving listener</a>
+    <a href="#receivers">Switching receivers</a>
+    <a href="#viewpoints">Switching viewpoints</a>
+    <a href="#fields">Gaussian fields</a>
+    <a href="#explore3d">3D viewer</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="overview">
+  <figure class="figure wide">
+    <img src="assets/fig/teaser.png" alt="AcouSplat teaser: visual observations and an observed recording are turned into an acoustic Gaussian field that is queried at listener poses to synthesize binaural audio.">
+    <figcaption><b>AcouSplat.</b> Given visual scene observations and an observed audio recording, AcouSplat constructs a
+      surface-aligned acoustic Gaussian field through feed-forward prediction. The field is queried at different listener
+      poses using Gaussian transmittance and spatial aggregation to obtain listener-conditioned scene features, which guide
+      the synthesis of binaural audio at each target listener pose.</figcaption>
+  </figure>
+  <h2>Abstract</h2>
+  <p class="abstract">Novel-view acoustic synthesis (NVAS) generates binaural audio at unseen listener poses from sparse
+    observations. Existing explicit acoustic representations often require scene-specific optimization, while the
+    contribution of scene geometry to acoustic synthesis remains poorly understood. We introduce AcouSplat, a novel framework
+    that constructs visually grounded acoustic Gaussian fields in a feed-forward manner without optimizing the Gaussian
+    representation separately for each scene. Depth-anchored primitives encode learned acoustic attributes and are queried
+    through splatting-style compositing and spatial aggregation to produce listener-conditioned scene features. These
+    features guide a transfer-function decoder that transforms observed audio into the target binaural signal. By varying
+    geometric conditioning while maintaining a shared decoder and synthesis pipeline, we systematically investigate the
+    contribution of explicit scene geometry. Experiments on SoundSpaces-NVAS, Replay-NVAS, and RWAVS demonstrate strong
+    performance against state-of-the-art NVAS baselines, achieving leading results in magnitude reconstruction and binaural
+    level accuracy. Controlled evaluations reveal consistent gains from scene-aligned Gaussian fields on synthetic
+    environments, additional improvements on real-world recordings, and the conditions under which simpler geometric
+    conditioning remains competitive. Our results show the effectiveness of feed-forward Gaussians for novel-view acoustic
+    synthesis and provide insight into the role of explicit geometry in spatial audio modeling.</p>
+</section>
+
+<section id="method">
+  <h2>Method</h2>
+  <figure class="figure wide">
+    <img src="assets/fig/method.png" alt="Overview of AcouSplat: planar Gaussians from depth with predicted acoustic attributes, field queries forming the scene code, and the magnitude-domain decoder.">
+    <figcaption><b>Overview of AcouSplat.</b> <b>(a)</b> Planar Gaussians are built from depth, and a shared MLP predicts
+      acoustic attributes for all primitives in a single forward pass. <b>(b)</b> Four operators query the field for a
+      configuration; together with a pose descriptor, their outputs form the scene code. <b>(c)</b> The decoder equalizes
+      the observed magnitudes, spreads energy over time with a non-negative convolutive transfer function, and applies a
+      bounded time&ndash;frequency gain.</figcaption>
+  </figure>
+  <div class="steps">
+    <div class="step"><span class="num">1</span><h3>Feed-forward field</h3><p>Surface-aligned planar Gaussians are fitted to
+      depth (single view on SoundSpaces-NVAS, multi-view VGGT reconstructions on Replay-NVAS and RWAVS). One shared network
+      predicts an acoustic latent and opacities for every primitive; no Gaussian is optimized per scene.</p></div>
+    <div class="step"><span class="num">2</span><h3>Listener-conditioned queries</h3><p>Direct-path transmittance,
+      source- and listener-centred pooling, listener-relative directional pooling, and (on RWAVS) a source-aware visibility
+      map turn the field into a scene code for each source&ndash;listener configuration.</p></div>
+    <div class="step"><span class="num">3</span><h3>Transfer-function decoder</h3><p>The scene code drives an equalization,
+      a convolutive transfer function and a bounded time&ndash;frequency gain that transform the observed recording into
+      the binaural signal at the target pose.</p></div>
+  </div>
+</section>
+
+<section id="listen">
+  <h2>Listening comparisons</h2>
+  <p class="lead">Each example shows the target view and, for every method, the left- and right-ear log-magnitude
+    spectrograms (benchmark STFT, 70&nbsp;dB range below the recording's peak) and the waveforms
+    (<span class="lch">left</span> / <span class="rch">right</span>). <b>Click any panel to play it.</b>
+    All versions of an example share one playback gain, so their relative levels are preserved.</p>
+  <div class="tabs" role="tablist" id="ds-tabs"></div>
+  <p class="dsnote" id="ds-note"></p>
+  <div id="examples"></div>
+</section>
+
+<section id="walk">
+  <h2>Moving listener (RWAVS)</h2>
+  <p class="lead">The listener walks along a 15-second stretch of the recorded camera path, binaural audio is synthesized
+    at each pose from the dry source signal, and the result is compared with the binaural recording. The whole stretch is
+    held out: the models shown here are trained with all recordings of this stretch removed, with otherwise unchanged
+    settings. The frames are the dataset's keyframes (one per second); the map shows the Gaussian field (top view), the
+    loudspeaker <span class="star">&#9733;</span>, the training poses (grey) and the listener's path.</p>
+  <div class="tabs" role="tablist" id="walk-tabs"></div>
+  <div class="walk">
+    <div class="walk-stage">
+      <div class="frames" id="walk-frames"></div>
+      <canvas id="walk-map" width="640" height="480" aria-label="Top view of the scene with the listener path"></canvas>
+    </div>
+    <div class="player" id="walk-player"></div>
+    <div class="chips" id="walk-methods"></div>
+  </div>
+</section>
+
+<section id="receivers">
+  <h2>Switching receivers (Replay-NVAS)</h2>
+  <p class="lead">A 20-second stretch of a held-out Replay-NVAS scene, synthesized at all eight fixed receivers from the
+    same source-proximal recording. <b>Click a camera while playing</b> to move the listener; the predictions keep their
+    relative levels across receivers.</p>
+  <div class="chips" id="rx-methods"></div>
+  <div class="player" id="rx-player"></div>
+  <div class="rx-grid" id="rx-grid"></div>
+</section>
+
+<section id="viewpoints">
+  <h2>Switching viewpoints (SoundSpaces-NVAS)</h2>
+  <p class="lead">One reference view with its binaural recording (the input) and the three target viewpoints of the same
+    episode, which share the speaker and the utterance. The 3D view shows what the reference camera reconstructs, the
+    speaker <span class="star">&#9733;</span>, the reference camera (R) and the target viewpoints with their headings.
+    <b>Click a viewpoint</b>, in the 3D view or on its image, to hear it, and switch the version above; drag to rotate,
+    scroll to zoom. All versions share one playback gain.</p>
+  <div class="chips" id="ssv-methods"></div>
+  <div class="ssv">
+    <div class="ssv-3d"><div class="v3d-stage ssv-stage" id="ssv-stage"></div><div class="ssv-tools" id="ssv-tools"></div></div>
+    <div class="ssv-cards" id="ssv-cards"></div>
+  </div>
+</section>
+
+<section id="fields">
+  <h2>Gaussian fields and queries</h2>
+  <p class="lead">Field construction and querying in two scenes per dataset (supplementary Sec.&nbsp;E). Primitive colours
+    show scene appearance, not learned acoustic attributes; ceilings are omitted to reveal the layout.</p>
+  <figure class="figure wide">
+    <img src="assets/fig/field_soundspaces.png" alt="Field construction and querying on SoundSpaces-NVAS in two test environments.">
+    <figcaption><b>SoundSpaces-NVAS</b>, two test environments. <b>(a)</b> Reference RGB-D images used to construct the
+      fields. <b>(b)</b> Surface-aligned primitives rendered as planar Gaussians at one standard deviation. <b>(c)</b>
+      Back-projected depth with the primitives involved in source- and listener-centred pooling and direct-path
+      transmittance highlighted; the grey marker is the reference receiver. Surfaces hidden from the reference view are
+      not represented.</figcaption>
+  </figure>
+  <figure class="figure wide">
+    <img src="assets/fig/field_replay.png" alt="Field construction and querying on Replay-NVAS in two test scenes.">
+    <figcaption><b>Replay-NVAS</b>, two test scenes. <b>(a)</b> Four camera views of the clip used for reconstruction.
+      <b>(b)</b> Gaussian primitives after confidence filtering and voxel fusion. <b>(c)</b> Dense reconstructions of the
+      same views (visualization only) with the queried primitives for a triangulated talker and a target receiver.</figcaption>
+  </figure>
+  <figure class="figure wide">
+    <img src="assets/fig/field_rwavs.png" alt="Field construction and querying on RWAVS in an office and a house.">
+    <figcaption><b>RWAVS</b>, an office and a house. <b>(a)</b> Four of the 48 training frames used for reconstruction.
+      <b>(b)</b> Surface-aligned Gaussians. <b>(c)</b> Dense reconstructions (visualization only) with the queried
+      primitives at a held-out listener pose; in the house, several walls cross the direct source&ndash;listener path.</figcaption>
+  </figure>
+</section>
+
+
+<section id="explore3d">
+  <h2>Explore the fields in 3D</h2>
+  <p class="lead">The six scenes of the figures above, interactively. <b>Drag</b> to rotate, <b>scroll</b> to zoom,
+    <b>right-drag</b> (or shift-drag) to pan, <b>double-click</b> to reset the view.</p>
+  <div class="tabs v3d-tabs" role="tablist" id="v3d-tabs"></div>
+  <div class="chips" id="v3d-modes"></div>
+  <div class="v3d" id="v3d"><div class="v3d-stage" id="v3d-stage"></div></div>
+  <div class="v3d-foot"><span id="v3d-info"></span>
+    <span class="legend v3d-legend" id="v3d-legend">
+      <span><b class="sw star-sw">&#9733;</b>source</span>
+      <span><i class="sw" style="background:rgba(242,169,0,.55);border-color:#d98c00"></i>near source</span>
+      <span><i class="sw" style="background:rgba(0,115,217,.45);border-color:#0073d9"></i>near listener</span>
+      <span><i class="sw" style="background:#003f75;border-color:#000"></i>on direct path</span>
+      <span><i class="sw" style="background:rgba(102,133,173,.1);border-color:rgba(89,120,163,.6)"></i>other Gaussians</span>
+      <span><i class="dot" style="background:#0073d9"></i>target listener</span>
+      <span><i class="dot" style="background:#595959"></i>reference receiver (SoundSpaces-NVAS)</span>
+    </span>
+  </div>
+</section>
+
+</main>
+
+
+<script src="assets/data.js"></script>
+<script src="static/app.js"></script>
+<script src="assets/scenes3d/index.js"></script>
+<script src="static/viewer3d.js"></script>
+</body>
+</html>
