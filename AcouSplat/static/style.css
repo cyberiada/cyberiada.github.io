@@ -42,6 +42,7 @@ a { color: var(--accent); }
   font: inherit; font-size: 16.5px; line-height: 1; cursor: pointer;
   transition: border-color .12s, background .12s;
 }
+a.linkbtn { padding: 8px 16px; text-decoration: none; }
 .linkbtn:hover { border-color: var(--accent); background: var(--accent-soft); }
 .linkbtn svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
 .linkbtn-label { font-weight: 700; }
