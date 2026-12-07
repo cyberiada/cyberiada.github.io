@@ -32,25 +32,26 @@
     body { font-size: 17px; }
     .publication-title { line-height: 1.16; }
     .section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
-    .prose { max-width: 720px; margin-left: auto; margin-right: auto; }
+    :root { --content-width: 880px; }
+    .prose { max-width: var(--content-width); margin-left: auto; margin-right: auto; }
     .prose p { line-height: 1.75; margin-bottom: 1.15rem; }
     .prose ul { line-height: 1.75; }
     .prose li { margin-bottom: 0.75rem; }
     .lede { font-size: 1.12rem; line-height: 1.8; color: #2b2b2b; }
     .section-head { margin-bottom: 1.8rem !important; }
-    .figure-wide { max-width: 1320px; margin: 0 auto; padding: 0 1.25rem; text-align: center; }
+    .figure-wide { max-width: var(--content-width); margin: 0 auto; padding: 0; text-align: center; }
     .figure-wide img { max-width: 100%; width: auto; height: auto; display: block;
                        margin-left: auto; margin-right: auto; border-radius: 4px; }
     .figure-wide .caption { text-align: center; }
-    .figure-medium { max-width: 920px; }
-    .caption { font-size: 0.95rem; line-height: 1.6; color: #55595c; max-width: 820px;
+    .figure-medium { max-width: var(--content-width); }
+    .caption { font-size: 0.95rem; line-height: 1.6; color: #55595c; max-width: var(--content-width);
                margin: 0.9rem auto 0 auto; }
-    .card-grid { max-width: 1120px; margin: 0 auto; }
+    .card-grid { max-width: var(--content-width); margin: 0 auto; }
     .takeaway { border-top: 3px solid #363636; padding-top: 0.9rem; }
     .takeaway .label { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
                        color: #7a7a7a; margin-bottom: 0.35rem; }
     .takeaway p.body { font-size: 0.98rem; line-height: 1.7; color: #3a3a3a; }
-    .table-wrap { max-width: 1120px; margin: 0 auto; }
+    .table-wrap { max-width: var(--content-width); margin: 0 auto; }
     .table td, .table th { vertical-align: middle; }
     .regime-table td, .regime-table th { font-size: 0.95rem; padding: 0.7rem 0.75rem; }
     .regime-table td.note { line-height: 1.6; }
@@ -58,11 +59,46 @@
     .regime-tag { font-weight: 600; }
     .num { font-variant-numeric: tabular-nums; }
     .best { font-weight: 700; }
-    .divider { height: 1px; background: #e8e8e8; max-width: 1120px; margin: 0 auto; }
+    .divider { height: 1px; background: #e8e8e8; max-width: var(--content-width); margin: 0 auto; }
     footer .content { font-size: 0.9rem; }
+    /* Shared reading column and responsive overflow handling. */
+    .section, .hero-body, .footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .section > .container, .hero > .hero-body > .container.is-max-desktop,
+    .footer > .container { width: 100%; max-width: var(--content-width) !important; margin: 0 auto; }
+    .hero .columns, .card-grid .columns, .footer .columns { margin: 0; }
+    .hero .columns > .column, .footer .columns > .column { padding-left: 0; padding-right: 0; }
+    .footer .columns > .column { width: 100%; }
+    .card-grid .columns > .column:first-child { padding-left: 0; }
+    .card-grid .columns > .column:last-child { padding-right: 0; }
+    .prose, .figure-wide, .card-grid, .table-wrap { width: 100%; min-width: 0; }
+    .figure-wide img { width: 100%; }
+    .publication-venue { margin: 0.8rem auto 0; font-size: 1.15rem; }
+    .table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-scroll .regime-table { min-width: 760px; }
+    .table-scroll .results-table { min-width: 730px; }
+    .table-wrap pre { max-width: 100%; overflow-x: auto; }
+    .divider { width: calc(100% - 3rem); }
+    /* Teaser and data tables: slightly wider than the shared reading column. */
+    .teaser .figure-wide { max-width: calc(var(--content-width) * 1.02); }
+    .steps-section { padding-top: 0.5rem; }
+    .steps-section .card-grid .column { padding-top: 0.5rem; }
+    .section.table-section > .container { max-width: 936px !important; }
+    .table-section .table-wrap { max-width: 936px; }
+    .table-scroll .table { border: 1px solid #aeb7c0; border-collapse: collapse; }
+    .table-scroll .table th, .table-scroll .table td { border: 1px solid #c9cfd6; }
+    .table-scroll .table thead th { background: #eef1f4; color: #303b48; border-bottom: 2px solid #aeb7c0; }
+    .table-scroll .table td.has-background-white-ter { background: #f1f3f5 !important; }
+    .table-scroll .results-table, .table-scroll .regime-table { min-width: 760px; }
     @media (max-width: 768px) {
       body { font-size: 16px; }
-      .figure-wide { padding: 0 0.75rem; }
+      .section, .hero-body, .footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .teaser { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+      .publication-title { font-size: clamp(1.65rem, 5.5vw, 2.25rem) !important; }
+      .publication-title br { display: none; }
+      .publication-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+      .card-grid .columns > .column { padding-left: 0; padding-right: 0; }
+      .steps-section .card-grid .column + .column { padding-top: 0.85rem; }
+      .divider { width: calc(100% - 2.5rem); }
     }
   </style>
 </head>
@@ -73,23 +109,25 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-2 publication-title">Task-Induced Riemannian Metrics for<br>Vision Transformer Feature Spaces</h1>
+          <h1 class="title is-2 publication-title">Task-Induced Riemannian Metrics for <br>Vision Transformer Feature Spaces</h1>
           <div class="is-size-5 publication-authors">
             <span class="author-block">Andrew Bond<sup>1</sup>,</span>
-            <span class="author-block">Ege Erdem Özlu<sup>1</sup>,</span>
-            <span class="author-block">Tuna Çimen<sup>1</sup>,</span>
-            <span class="author-block">Ilkin Umut Melanlioglu<sup>1</sup>,</span>
-            <span class="author-block">Tolga Birdal<sup>2</sup>,</span>
-            <span class="author-block">Erkut Erdem<sup>3</sup>,</span>
-            <span class="author-block">Aykut Erdem<sup>1</sup></span>
+            <span class="author-block">Ege Erdem Özlu<sup>2</sup>,</span>
+            <span class="author-block">Tuna Çimen<sup>2</sup>,</span>
+            <span class="author-block">Ilkin Umut Melanlioglu<sup>2</sup>,</span>
+            <span class="author-block">Tolga Birdal<sup>3</sup>,</span>
+            <span class="author-block">Erkut Erdem<sup>4</sup>,</span>
+            <span class="author-block">Aykut Erdem<sup>2</sup></span>
           </div>
 
           <div class="is-size-6 publication-authors" style="margin-top: 0.4rem;">
-            <span class="author-block"><sup>1</sup>Koç University</span> &nbsp;·&nbsp;
-            <span class="author-block"><sup>2</sup>Imperial College London</span> &nbsp;·&nbsp;
-            <span class="author-block"><sup>3</sup>Hacettepe University</span>
+            <span class="author-block"><sup>1</sup>EPFL</span> &nbsp;·&nbsp;
+            <span class="author-block"><sup>2</sup>Koç University</span> &nbsp;·&nbsp;
+            <span class="author-block"><sup>3</sup>Imperial College London</span> &nbsp;·&nbsp;
+            <span class="author-block"><sup>4</sup>Hacettepe University</span>
           </div>
 
+          <p class="publication-venue">NeurIPS 2026</p>
           <div class="column has-text-centered">
             <div class="publication-links">
               <span class="link-block">
@@ -100,7 +138,7 @@
                 </a>
               </span>
               <span class="link-block">
-                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                <a href="https://arxiv.org/abs/2609.27988" class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="ai ai-arxiv"></i></span>
                   <span>arXiv</span>
                 </a>
@@ -127,18 +165,15 @@
 </section>
 
 
-<section class="teaser" style="padding: 0.5rem 0 2.5rem 0;">
+<section class="teaser" style="padding: 0.5rem 1.5rem 0.25rem;">
   <div class="figure-wide">
     <img src="./static/images/overview.png" alt="Overview of the task-induced pullback metric and how we access it."/>
-    <p class="caption has-text-centered">
-      The decoder's Jacobian defines a <b>pullback metric</b> on the ViT feature space. We never build the
-      metric, and access it only through Jacobian-vector products.
-    </p>
+
   </div>
 </section>
 
 
-<section class="section">
+<section class="section steps-section">
   <div class="card-grid">
     <div class="columns is-variable is-6">
       <div class="column">
@@ -205,7 +240,7 @@
 <div class="divider"></div>
 
 
-<section class="section">
+<section class="section table-section">
   <div class="container">
     <h2 class="title is-3 has-text-centered section-head">Run the diagnostic before you train</h2>
     <div class="prose">
@@ -216,6 +251,7 @@
     </div>
 
     <div class="table-wrap" style="margin-top: 2rem;">
+      <div class="table-scroll" role="region" aria-label="Tractability diagnostic results" tabindex="0">
       <table class="table is-fullwidth is-hoverable regime-table">
         <thead>
           <tr>
@@ -275,6 +311,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
       <p class="caption">
         r = 20, m = 100 probes, q = 2, over 50 images. CV measures how unevenly the task-sensitive
         directions spread across tokens.
@@ -286,7 +323,7 @@
 <div class="divider"></div>
 
 
-<section class="section">
+<section class="section table-section">
   <div class="container">
     <h2 class="title is-3 has-text-centered section-head">Token pruning results</h2>
     <div class="prose">
@@ -301,6 +338,7 @@
     </div>
 
     <div class="table-wrap" style="margin-top: 2rem;">
+      <div class="table-scroll" role="region" aria-label="Token pruning results" tabindex="0">
       <table class="table is-fullwidth is-hoverable results-table">
         <thead>
           <tr>
@@ -361,6 +399,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
       <p class="caption">
         ImageNet-val at 224, mean over 3 seeds, best per column in bold. On NYU-Depth-V2, a 2-stage schedule
         beats ToMe scoring at every ratio and resolution by 25–35%.
@@ -381,14 +420,16 @@
         transitions. ToMe's cosine scores highlight tokens that differ from their neighbours.
       </p>
     </div>
-  </div>
-  <div class="figure-wide figure-medium" style="margin-top: 2rem;">
-    <img src="./static/images/depth_importance.jpg" alt="Token importance maps for DPT depth."/>
-    <p class="caption has-text-centered">
-      Rows: input, importance head, ToMe cosine scores, and the depth predicted by the frozen decoder. Each
-      map is annotated with its Spearman ρ against the Jacobian-derived target. These four images are
-      examples, and the held-out average on this task is about 0.20.
-    </p>
+    <div class="figure-wide figure-medium" style="margin-top: 2rem;">
+      <img src="./static/images/qualitative_poster.png" width="1872" height="1380"
+           alt="Three examples comparing input images, ToMe importance, our learned importance, and DPT depth. Spearman correlations are 0.265 versus 0.942, −0.144 versus 0.899, and 0.082 versus 0.945, respectively."/>
+      <p class="caption has-text-centered">
+        From left to right: input image, ToMe importance, our learned importance, and depth predicted by the
+        frozen DPT decoder. Each importance map is annotated with its Spearman ρ against the Jacobian-derived
+        target. These three selected examples illustrate how our head can identify depth-sensitive regions;
+        the held-out average correlation of our head on this task is approximately 0.20.
+      </p>
+    </div>
   </div>
 </section>
 
@@ -430,6 +471,8 @@
              Melanlioglu, Ilkin Umut and Birdal, Tolga and Erdem, Erkut and Erdem, Aykut},
   title   = {Task-Induced Riemannian Metrics for Vision Transformer Feature Spaces},
   year    = {2026},
+  eprint  = {2609.27988},
+  archivePrefix = {arXiv},
 }</code></pre>
     </div>
   </div>
