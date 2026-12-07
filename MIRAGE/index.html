@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="MIRAGE turns a pretrained vision transformer with task heads into a generative model of its own representations. Its frozen heads decode every generated sample into all the outputs they support, such as depth maps, camera poses and point maps." name="description"/>
+<meta content="MIRAGE, diffusion transformer, rectified flow, product of spheres, VGGT, Depth Anything V2, DUSt3R, PAGE-4D, 4D generation" name="keywords"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>MIRAGE: Generative Modeling Beyond Pixels</title>
+<link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet"/>
+<link href="./static/css/bulma.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet"/>
+<script defer="" src="./static/js/fontawesome.all.min.js"></script>
+
+
+
+
+<link href="./static/css/index.css?v=justify-03" rel="stylesheet"/>
+<link href="./static/images/favicon.svg" rel="icon" type="image/svg+xml"/>
+
+
+
+
+
+<link href="./static/css/mirage_samples.css?v=2" rel="stylesheet"/>
+<script defer="" src="./static/js/mirage_dasheng_v8.js?v=17"></script>
+<script defer="" src="./static/js/mirage_filmstrip.js?v=38"></script>
+<link href="./static/css/mirage_refresh.css?v=2" rel="stylesheet"/>
+<link href="./static/css/mirage_filmstrip.css?v=filmstrip-04" rel="stylesheet"/>
+<link href="./static/css/mirage_gallery_v5.css?v=5" rel="stylesheet"/>
+<link href="./static/css/mirage_page_polish_v6.css?v=6" rel="stylesheet"/>
+<link href="./static/css/mirage_refinements_v7.css?v=7" rel="stylesheet"/>
+<link href="./static/css/mirage_dasheng_v8.css?v=14" rel="stylesheet"/>
+<!-- Explicit regular/bold weights for readable MIRAGE body typography. -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="./static/css/mirage-bold-fix-v9.css?v=9" rel="stylesheet"/>
+<link href="./static/css/mirage-v11.css?v=11" rel="stylesheet"/>
+<link href="./static/css/mirage-v12.css?v=12" rel="stylesheet"/>
+<link href="./static/css/mirage-v15.css?v=15" rel="stylesheet"/>
+<link href="./static/css/mirage_gallery_v18.css?v=22" rel="stylesheet"/>
+</head>
+<body>
+<section class="hero">
+<div class="hero-body">
+<div class="container is-max-desktop">
+<div class="columns is-centered">
+<div class="column has-text-centered">
+<h1 class="title is-2 publication-title">Generative Modeling Beyond Pixels with<br/>Any Pretrained Vision Transformers</h1>
+<div class="is-size-5 publication-authors">
+<span class="author-block">Andrew Bond<sup>1</sup>,</span>
+<span class="author-block">Hakan Çapuk<sup>2</sup>,</span>
+<span class="author-block">Riad Shahbazov<sup>2</sup>,</span>
+<span class="author-block">Sinemis Toktas<sup>2</sup>,</span>
+<span class="author-block">Ilkin Umut Melanlioglu<sup>2</sup>,</span>
+<span class="author-block">Erkut Erdem<sup>3</sup>,</span>
+<span class="author-block">Aykut Erdem<sup>2</sup></span>
+</div>
+<div class="is-size-6 publication-authors" style="margin-top: 0.4rem;">
+<span class="author-block"><sup>1</sup>EPFL,</span>
+<span class="author-block"><sup>2</sup>Koç University,</span>
+<span class="author-block"><sup>3</sup>Hacettepe University</span>
+</div>
+<div class="publication-links" style="margin-top: 1rem;">
+<span class="link-block">
+<a class="external-link button is-normal is-rounded is-dark" href="" rel="noopener" target="_blank">
+<span class="icon"><i class="ai ai-arxiv"></i></span>
+<span>arXiv</span>
+</a>
+</span>
+<span class="link-block">
+<a class="external-link button is-normal is-rounded is-dark" href="" rel="noopener" target="_blank">
+<span class="icon"><i class="fab fa-github"></i></span>
+<span>Code</span>
+</a>
+</span>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<h2 class="title is-3 section-head">Abstract</h2>
+<div class="prose">
+<p class="lede">
+        Many pretrained vision transformers produce representations that can be decoded into structured outputs through their task-specific heads. For example, VGGT maps a shared representation to depth maps, camera poses, and 3D point maps. We show that these representations can themselves be generated directly, turning a pretrained transformer into a generative model whose existing frozen heads decode the generated samples.
+      </p>
+<p>
+        We introduce <b>MIRAGE</b> (Multi-modal Implicit Representation Aligned GEneration), which learns a compact latent representation of pretrained ViT features using a hybrid spherical VAE, and generates these latents with a geometry-aware diffusion transformer trained using manifold rectified flow. We further introduce self-representation alignment (self-REPA), which aligns intermediate diffusion features with the representations of the target ViT to improve generation quality. For long sequences, temporal compression and per-frame flow times allow the same model to generate clips in parallel or roll forward beyond its training window.
+      </p>
+<p>
+        We evaluate MIRAGE on four geometric encoders. Compared with diffusion directly in the features of PAGE-4D, Depth Anything V2, and DUSt3R, MIRAGE achieves depth-FVD within 1–6% of the baselines using latents that are 16–64× smaller, while sampling 2× faster with 4–13× less peak memory beyond model weights. It also achieves lower depth-gradient divergences, indicating better preservation of local geometric structure. Controlled ablations show that combining spherical directions with log-normal radii improves depth-FVD over Gaussian and direction-only latents of comparable reconstruction quality. We also demonstrate applicability to DINOv2 features decoded to RGB and to audio. More broadly, MIRAGE establishes a framework for turning pretrained transformers with task heads into generative models of their own task-aware representations, enabling generation across multiple output modalities without separately modeling each one.
+      </p>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<section class="section">
+<div class="container">
+<h2 class="title is-3 section-head">Method</h2>
+<div class="prose">
+<p>
+        The frozen encoder maps each frame to tokens, and the hybrid VAE encodes them as unit directions
+        and positive radii. The DiT generates directions with a spherical flow and radii with a Euclidean
+        flow in log-radius, so every intermediate latent stays on the manifold. For long sequences, an
+        optional temporal compressor packs four frames into one latent frame.
+      </p>
+</div>
+</div>
+<div class="figure-wide" style="margin-top: 2rem;">
+<img alt="Overview of MIRAGE: frozen encoder, hybrid VAE, DiT and frozen task heads." src="./static/images/overview.png"/>
+<p class="caption">
+      Top: the frozen encoder and hybrid VAE turn each frame into latents on a product of spheres, with an
+      optional temporal compressor for long sequences. Bottom: the DiT generates new latents, which are
+      decoded back into the encoder's feature space and read by its frozen task heads.
+    </p>
+</div>
+</section>
+<div class="divider"></div>
+<!-- MIRAGE-SAMPLES-TABS:START -->
+<section class="section mirage-samples-section" id="generated-samples">
+<div class="container">
+<h2 class="title is-3 section-head">Generated samples</h2>
+<div class="prose">
+<p>
+        Select a pretrained encoder to explore MIRAGE-generated samples in its feature space.
+        Each sample is decoded using the corresponding frozen task heads.
+      </p>
+</div>
+<div class="mirage-samples" id="mirage-samples">
+<div aria-label="Choose pretrained encoder" class="mirage-tabs" role="tablist">
+<button aria-controls="mirage-samples-panel" aria-selected="true" class="mirage-tab is-active" data-model="vggt" id="mirage-tab-vggt" role="tab" tabindex="0" type="button">VGGT / PAGE-4D</button>
+<button aria-controls="mirage-samples-panel" aria-selected="false" class="mirage-tab" data-model="dav2" id="mirage-tab-dav2" role="tab" tabindex="-1" type="button">Depth Anything V2</button>
+<button aria-controls="mirage-samples-panel" aria-selected="false" class="mirage-tab" data-model="dust3r" id="mirage-tab-dust3r" role="tab" tabindex="-1" type="button">DUSt3R</button>
+<button aria-controls="mirage-samples-panel" aria-selected="false" class="mirage-tab" data-model="dasheng" id="mirage-tab-dasheng" role="tab" tabindex="-1" type="button">Dasheng (Audio)</button>
+</div>
+<div aria-labelledby="mirage-tab-vggt" aria-live="off" class="mirage-samples-panel" id="mirage-samples-panel" role="tabpanel">
+<div class="mirage-samples-placeholder">Loading sample previews…</div>
+</div>
+</div>
+</div>
+</section>
+<!-- MIRAGE-SAMPLES-TABS:END -->
+<div class="divider"></div>
+<section class="section">
+<div class="container">
+<h2 class="title is-3 section-head">Comparison with raw-feature diffusion</h2>
+<div class="prose">
+<p>
+        Diffusing directly in the raw encoder features, as Representation Autoencoders do for images,
+        realizes the same idea without compression. We train it at two sizes on PAGE-4D and Depth Anything
+        V2, and at the matched size on DUSt3R. MIRAGE
+        matches it in depth-FVD and depth distribution within sampling uncertainty, and improves local
+        depth structure, with a smaller network and a much smaller latent.
+      </p>
+</div>
+<div class="table-wrap" style="margin-top: 2rem;">
+<div aria-label="Generation quality comparison" class="table-scroll" role="region" tabindex="0">
+<table class="table is-fullwidth is-hoverable results-table table-detailed">
+<thead>
+<tr>
+<th>Encoder</th>
+<th>Model</th>
+<th class="has-text-centered">Params</th>
+<th class="has-text-centered">Depth-FVD</th>
+<th class="has-text-centered">Hist KL (×10²)</th>
+<th class="has-text-centered">Hist W (×10²)</th>
+<th class="has-text-centered">Grad KL (×10³)</th>
+<th class="has-text-centered">Grad W (×10³)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="mirage-modality-merged" rowspan="3">PAGE-4D</td><td>RAE-XL</td>
+<td class="has-text-centered num">1.07B</td>
+<td class="has-text-centered num best">7.35</td><td class="has-text-centered num">4.19</td>
+<td class="has-text-centered num">7.01</td><td class="has-text-centered num">5.16</td>
+<td class="has-text-centered num">0.80</td>
+</tr>
+<tr>
+<td>RAE-matched</td>
+<td class="has-text-centered num">661M</td>
+<td class="has-text-centered num">7.47</td><td class="has-text-centered num best">3.75</td>
+<td class="has-text-centered num">6.31</td><td class="has-text-centered num">5.46</td>
+<td class="has-text-centered num">0.78</td>
+</tr>
+<tr class="mirage-modality-end">
+<td><b>MIRAGE</b></td>
+<td class="has-text-centered num">489M</td>
+<td class="has-text-centered num">7.67</td><td class="has-text-centered num">4.15</td>
+<td class="has-text-centered num best">5.30</td><td class="has-text-centered num best">1.32</td>
+<td class="has-text-centered num best">0.26</td>
+</tr>
+<tr>
+<td class="mirage-modality-merged" rowspan="3">Depth Anything V2</td><td>RAE-XL</td>
+<td class="has-text-centered num">1.04B</td>
+<td class="has-text-centered num">6.52</td><td class="has-text-centered num">0.77</td>
+<td class="has-text-centered num best">2.85</td><td class="has-text-centered num">1.48</td>
+<td class="has-text-centered num">2.04</td>
+</tr>
+<tr>
+<td>RAE-matched</td>
+<td class="has-text-centered num">634M</td>
+<td class="has-text-centered num best">6.28</td><td class="has-text-centered num best">0.75</td>
+<td class="has-text-centered num">2.89</td><td class="has-text-centered num">0.95</td>
+<td class="has-text-centered num">1.46</td>
+</tr>
+<tr class="mirage-modality-end">
+<td><b>MIRAGE</b></td>
+<td class="has-text-centered num">489M</td>
+<td class="has-text-centered num">6.67</td><td class="has-text-centered num">1.11</td>
+<td class="has-text-centered num">6.21</td><td class="has-text-centered num best">0.57</td>
+<td class="has-text-centered num best">0.83</td>
+</tr>
+<tr>
+<td rowspan="2">DUSt3R</td><td>RAE-matched</td>
+<td class="has-text-centered num">623M</td>
+<td class="has-text-centered num best">3.58</td><td class="has-text-centered num">1.26</td>
+<td class="has-text-centered num">2.95</td><td class="has-text-centered num">0.52</td>
+<td class="has-text-centered num">0.17</td>
+</tr>
+<tr>
+<td><b>MIRAGE</b></td>
+<td class="has-text-centered num">489M</td>
+<td class="has-text-centered num">3.63</td><td class="has-text-centered num best">0.79</td>
+<td class="has-text-centered num best">1.39</td><td class="has-text-centered num best">0.10</td>
+<td class="has-text-centered num best">0.05</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">
+        First 128 RealCam-Vid test clips at a fixed 8-frame window, lower is better, best per encoder in
+        bold. Hist and Grad are the KL and Wasserstein divergences of the log-depth and depth-gradient
+        histograms. The paper gives paired bootstrap intervals for every comparison.
+      </p>
+</div>
+<div class="table-wrap" style="margin-top: 2.5rem;">
+<div aria-label="Sampling efficiency comparison" class="table-scroll" role="region" tabindex="0">
+<table class="table is-fullwidth is-hoverable results-table">
+<thead>
+<tr>
+<th>Encoder</th>
+<th>Model</th>
+<th class="has-text-centered">Channels per token</th>
+<th class="has-text-centered">Seconds per sample</th>
+<th class="has-text-centered">Peak memory (GB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="mirage-modality-merged" rowspan="3">PAGE-4D</td><td>RAE-XL</td>
+<td class="has-text-centered num">8192</td>
+<td class="has-text-centered num">20.00 (3.4×)</td><td class="has-text-centered num">16.59 (13.0×)</td>
+</tr>
+<tr>
+<td>RAE-matched</td>
+<td class="has-text-centered num">8192</td>
+<td class="has-text-centered num">12.16 (2.1×)</td><td class="has-text-centered num">15.88 (12.4×)</td>
+</tr>
+<tr class="mirage-modality-end">
+<td><b>MIRAGE</b></td>
+<td class="has-text-centered num best">128</td>
+<td class="has-text-centered num best">5.89</td><td class="has-text-centered num best">1.28</td>
+</tr>
+<tr>
+<td rowspan="3">Depth Anything V2</td><td>RAE-XL</td>
+<td class="has-text-centered num">3072</td>
+<td class="has-text-centered num">19.76 (3.3×)</td><td class="has-text-centered num">7.66 (4.8×)</td>
+</tr>
+<tr>
+<td>RAE-matched</td>
+<td class="has-text-centered num">3072</td>
+<td class="has-text-centered num">11.90 (2.0×)</td><td class="has-text-centered num">6.93 (4.3×)</td>
+</tr>
+<tr>
+<td><b>MIRAGE</b></td>
+<td class="has-text-centered num best">128</td>
+<td class="has-text-centered num best">5.93</td><td class="has-text-centered num best">1.60</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">
+        Cost of one 8-frame sample on one GPU with batch size 1, 50 Euler steps and classifier-free
+        guidance. Memory is the peak allocation above the loaded models.
+      </p>
+</div>
+</div>
+</section>
+<div class="divider"></div>
+<section class="section mirage-findings-section">
+<div class="container">
+<h2 class="title is-3 section-head">Key takeaways</h2>
+<!-- MIRAGE-GALLERY-V5: streamlined findings -->
+<div class="mirage-findings-list">
+<div class="mirage-finding-line">
+<span aria-hidden="true" class="mirage-finding-index">01</span>
+<p><strong>One generator per encoder</strong> reuses its frozen task heads to produce every supported output without training a separate generator for each one.</p>
+</div>
+<div class="mirage-finding-line">
+<span aria-hidden="true" class="mirage-finding-index">02</span>
+<p><strong>24–64× compression</strong> preserves useful geometry: on PAGE-4D and Depth Anything V2, VAE reconstructions have lower depth-histogram KL than raw-feature baseline samples.</p>
+</div>
+<div class="mirage-finding-line">
+<span aria-hidden="true" class="mirage-finding-index">03</span>
+<p><strong>Temporal compression improves continuity.</strong> Removing the compressor approximately doubles long-sequence depth-FVD, beyond its computational benefit.</p>
+</div>
+<div class="mirage-finding-line">
+<span aria-hidden="true" class="mirage-finding-index">04</span>
+<p><strong>Image and text conditioning both matter.</strong> Dropping either the DINOv2 image reference or the T5 stream more than triples depth-histogram KL in the reported ablations.</p>
+</div>
+</div>
+</div>
+</section>
+
+
+<div class="divider"></div>
+<footer class="footer">
+<div class="container">
+
+<div class="columns is-centered">
+<div class="column is-8">
+<div class="content has-text-centered">
+<p>
+            This website is licensed under a <a href="http://creativecommons.org/licenses/by-sa/4.0/" rel="license">Creative Commons
+              Attribution-ShareAlike 4.0 International License</a>. It borrows the source code of
+            <a href="https://github.com/nerfies/nerfies.github.io">this website</a>, for which we thank the
+            authors.
+          </p>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</body>
+</html>
+

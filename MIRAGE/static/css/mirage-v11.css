@@ -1,0 +1,19 @@
+/* MIRAGE v11: modality separators, gentle video corners, caption legibility. */
+/* Only separate encoder groups, not every row; merged encoder cells get the same border. */
+.table-scroll .results-table tbody tr.mirage-modality-end > td,
+.table-scroll .results-table tbody td.mirage-modality-merged {
+  border-bottom: 2px solid #aeb9c6 !important;
+}
+.teaser .mirage-teaser-video { border-radius: 16px; }
+#generated-samples .mirage-filmstrip-stage { border-radius: 18px; }
+#generated-samples .mirage-filmstrip-footer { align-items: flex-start; }
+#generated-samples .mirage-filmstrip-current {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.5;
+}
+#generated-samples .mirage-filmstrip-count { flex: 0 0 auto; }
+#generated-samples .mirage-filmstrip-thumb-caption { text-wrap: balance; }
+@media (max-width: 740px) {
+  #generated-samples .mirage-filmstrip-stage { border-radius: 12px; }
+}

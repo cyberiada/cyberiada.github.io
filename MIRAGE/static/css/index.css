@@ -1,0 +1,337 @@
+body {
+  font-family: 'Noto Sans', sans-serif;
+}
+
+.footer .icon-link {
+    font-size: 25px;
+    color: #000;
+}
+
+.link-block a {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.dnerf {
+  font-variant: small-caps;
+}
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.teaser {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-title {
+}
+
+.publication-banner {
+  max-height: parent;
+
+}
+
+.publication-banner video {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  object-fit: fit;
+}
+
+.publication-header .hero-body {
+}
+
+.publication-title {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-authors {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-venue {
+    color: #555;
+    width: fit-content;
+    font-weight: bold;
+}
+
+.publication-awards {
+    color: #ff3860;
+    width: fit-content;
+    font-weight: bolder;
+}
+
+.publication-authors {
+}
+
+.publication-authors a {
+   color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+    text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.publication-banner img {
+}
+
+.publication-authors {
+  
+}
+
+.publication-video {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%;
+
+    overflow: hidden;
+    border-radius: 10px !important;
+}
+
+.publication-video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.publication-body img {
+}
+
+.results-carousel {
+  overflow: hidden;
+}
+
+.results-carousel .item {
+  margin: 5px;
+  overflow: hidden;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  padding: 0;
+  font-size: 0;
+}
+
+.results-carousel video {
+  margin: 0;
+}
+
+.interpolation-panel {
+  background: #f5f5f5;
+  border-radius: 10px;
+}
+
+.interpolation-panel .interpolation-image {
+  width: 100%;
+  border-radius: 5px;
+}
+
+.interpolation-video-column {
+}
+
+.interpolation-panel .slider {
+  margin: 0 !important;
+}
+
+.interpolation-panel .slider {
+  margin: 0 !important;
+}
+
+#interpolation-image-wrapper {
+  width: 100%;
+}
+#interpolation-image-wrapper img {
+  border-radius: 5px;
+}
+
+/* Styles moved out of index.html for easier maintenance. */
+    body { font-size: 17px; }
+    .publication-title { line-height: 1.16; }
+    .section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .prose { max-width: 720px; margin-left: auto; margin-right: auto; }
+    .prose p { line-height: 1.75; margin-bottom: 1.15rem; }
+    .prose ul { line-height: 1.75; }
+    .prose li { margin-bottom: 0.75rem; }
+    .lede { font-size: 1.12rem; line-height: 1.8; color: #2b2b2b; }
+    .section-head { margin-bottom: 1.8rem !important; }
+    .figure-wide { max-width: 1320px; margin: 0 auto; padding: 0 1.25rem; text-align: center; }
+    .figure-wide img, .figure-wide video { max-width: 100%; width: auto; height: auto; display: block;
+                       margin-left: auto; margin-right: auto; border-radius: 4px; }
+    .figure-wide .caption { text-align: center; }
+    .figure-medium { max-width: 920px; }
+    .caption { font-size: 0.95rem; line-height: 1.6; color: #55595c; max-width: 820px;
+               margin: 0.9rem auto 0 auto; }
+    .card-grid { max-width: 1120px; margin: 0 auto; }
+    .takeaway { border-top: 3px solid #363636; padding-top: 0.9rem; }
+    .takeaway .label { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+                       color: #7a7a7a; margin-bottom: 0.35rem; }
+    .takeaway p.body { font-size: 0.98rem; line-height: 1.7; color: #3a3a3a; }
+    .table-wrap { max-width: 1120px; margin: 0 auto; }
+    .table td, .table th { vertical-align: middle; }
+    .results-table td, .results-table th { font-size: 0.95rem; padding: 0.55rem 0.6rem; }
+    .num { font-variant-numeric: tabular-nums; }
+    .best { font-weight: 700; }
+    .divider { height: 1px; background: #e8e8e8; max-width: 1120px; margin: 0 auto; }
+    .sample-grid { max-width: 1120px; margin: 2rem auto 0 auto; padding: 0 1.25rem; }
+    .sample-grid .encoder-name { font-weight: 600; margin-top: 0.6rem; }
+    .sample-grid .caption { margin-top: 0.3rem; font-size: 0.9rem; }
+    .ph { display: flex; align-items: center; justify-content: center; text-align: center;
+          aspect-ratio: 16 / 9; width: 100%; border: 2px dashed #b5b5b5; border-radius: 6px;
+          background: #f5f5f5; color: #7a7a7a; font-size: 0.95rem; padding: 1rem; }
+    .ph.wide { aspect-ratio: 21 / 9; }
+    .ph i { margin-right: 0.5rem; }
+    footer .content { font-size: 0.9rem; }
+    @media (max-width: 768px) {
+      body { font-size: 16px; }
+      .figure-wide, .sample-grid { padding: 0 0.75rem; }
+      .table-wrap { overflow-x: auto; }
+    }
+
+/* MIRAGE update 02: centered content blocks with contained tables. */
+:root {
+  --page-width: 1040px;
+  --page-gutter: 24px;
+  --reading-width: var(--page-width);
+}
+
+.section { padding: 2.5rem 0; }
+.section > .container,
+.card-grid,
+.figure-wide,
+.figure-medium,
+.sample-grid,
+.section > .table-wrap,
+.footer > .container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--page-width) + 2 * var(--page-gutter));
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+  margin-left: auto;
+  margin-right: auto;
+}
+.prose {
+  width: 100%;
+  max-width: var(--reading-width);
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+.section-head { text-align: center; }
+.caption {
+  width: 100%;
+  max-width: var(--reading-width);
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+.figure-wide .caption { text-align: center; }
+.figure-wide img,
+.figure-wide video { max-width: 100%; }
+.sample-grid { margin-top: 2rem; }
+.sample-grid .column { min-width: 0; }
+.takeaway p.body { font-size: 1rem; }
+.divider {
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: var(--page-width);
+}
+.table-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--page-width);
+  min-width: 0;
+  overflow: visible;
+}
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+}
+.table-scroll:focus-visible {
+  outline: 2px solid #3273dc;
+  outline-offset: 3px;
+}
+.table-scroll .table {
+  width: 100%;
+  min-width: 640px;
+  margin-bottom: 0;
+}
+.table-scroll .table-detailed { min-width: 820px; }
+.results-table td,
+.results-table th {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: 0.65rem 0.7rem;
+  vertical-align: middle;
+}
+.results-table th {
+  background: #fafafa;
+  font-weight: 600;
+}
+.results-table th:first-child,
+.results-table td:first-child { text-align: left; }
+.results-table .num { white-space: nowrap; }
+.footer { padding: 3rem 0; }
+.footer .column.is-8 {
+  width: 100%;
+  max-width: var(--reading-width);
+}
+.footer .columns.is-centered { justify-content: center; }
+.footer .column .content { text-align: center; }
+@media (max-width: 768px) {
+  :root { --page-gutter: 20px; }
+  .section { padding-top: 2rem; padding-bottom: 2rem; }
+  .publication-title { font-size: clamp(1.8rem, 5.5vw, 2.5rem); }
+  .results-table td,
+  .results-table th { font-size: 0.85rem; padding: 0.6rem; }
+  .section > .table-wrap { overflow: visible; }
+}
+
+/* MIRAGE-GALLERY-V3: paragraph justification */
+/* Justify running prose, not headings, tabs, data tables, or controls. */
+.prose p,
+.takeaway p.body,
+p.caption,
+.figure-wide p.caption,
+.mirage-rolling-copy > p:last-child,
+.mirage-finding-card p,
+.mirage-vggt-evidence-header p:not(.mirage-eyebrow),
+.mirage-sample-details .mirage-output-text,
+.mirage-sample-condition p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+/* Short mobile line lengths make justification create distracting gaps. */
+@media (max-width: 640px) {
+  .prose p,
+  .takeaway p.body,
+  p.caption,
+  .figure-wide p.caption,
+  .mirage-rolling-copy > p:last-child,
+  .mirage-finding-card p,
+  .mirage-vggt-evidence-header p:not(.mirage-eyebrow),
+  .mirage-sample-details .mirage-output-text,
+  .mirage-sample-condition p {
+    text-align: left;
+    hyphens: manual;
+  }
+}
+
+/* Bring step headings slightly closer to their top dividers */
+.step-label {
+  margin-top: -5px;
+}

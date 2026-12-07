@@ -1,0 +1,25 @@
+/* MIRAGE refinements v7: selected rail previews, key takeaway emphasis, empty citations. */
+
+/* Keep the vertical rail's width intact; only the active thumbnail grows.
+   The inactive frames retain their compact size. */
+@media (min-width: 741px) {
+  #generated-samples .mirage-filmstrip-thumb {
+    transition: width .22s ease, transform .22s ease, color .22s ease;
+  }
+  #generated-samples .mirage-filmstrip-thumb.is-selected,
+  #generated-samples .mirage-filmstrip-thumb.is-selected:hover {
+    width: 100%;
+    transform: scale(1.055);
+    z-index: 3;
+  }
+}
+
+/* Make the four leading research claims clearly bolder than the explanations. */
+.mirage-findings-section .mirage-finding-line p strong {
+  font-weight: 800;
+  color: #202a36;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #generated-samples .mirage-filmstrip-thumb { transition: none; }
+}

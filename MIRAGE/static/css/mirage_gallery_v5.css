@@ -1,0 +1,208 @@
+/* MIRAGE gallery v5: shared page width, vertical sample rail and editorial findings. */
+/* Bulma's large desktop container must not widen these custom sections. */
+section.mirage-samples-section > .container,
+section.mirage-findings-section > .container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1088px !important; /* 1040px reading width + 24px gutters */
+  padding-inline: var(--page-gutter, 24px);
+  margin-inline: auto;
+}
+#generated-samples .mirage-rolling-summary,
+#generated-samples .mirage-samples,
+.mirage-findings-section .mirage-findings-list { width: 100%; max-width: 100%; }
+
+/* Teaser is a real sample clip, not a placeholder. */
+.teaser .mirage-teaser-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(20, 30, 42, .075);
+  background: #fff;
+}
+
+/* The filmstrip is the LEFT column, with a large player to its right. */
+#generated-samples .mirage-filmstrip-gallery {
+  display: grid;
+  grid-template-columns: clamp(166px, 19%, 196px) minmax(0, 1fr);
+  grid-template-areas: "rail stage" "foot foot";
+  column-gap: clamp(14px, 2vw, 20px);
+  row-gap: .6rem;
+  align-items: stretch;
+  min-width: 0;
+}
+#generated-samples .mirage-filmstrip-stage {
+  grid-area: stage;
+  min-width: 0;
+  align-self: start;
+  border-radius: 16px;
+}
+#generated-samples .mirage-filmstrip-rail {
+  grid-area: rail;
+  position: relative;
+  height: 0;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 1px solid #e6e9ee;
+  background: #fbfcfe;
+  box-shadow: 0 3px 15px rgba(17, 24, 39, .045);
+}
+#generated-samples .mirage-filmstrip-strip {
+  position: absolute;
+  inset: 35px 0 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.05rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 0;
+  scroll-snap-type: y proximity;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c4cbd5 transparent;
+  scroll-padding-block: 10px;
+  padding: 15px 10px 16px;
+}
+#generated-samples .mirage-filmstrip-strip::-webkit-scrollbar { width: 4px; height: auto; }
+#generated-samples .mirage-filmstrip-thumb {
+  flex: 0 0 auto;
+  width: 77%;
+  min-width: 0;
+  max-width: none;
+  align-self: center;
+  padding: 3px 2px 2px;
+  transform-origin: center center;
+  scroll-snap-align: center;
+  z-index: 0;
+}
+#generated-samples .mirage-filmstrip-thumb:hover {
+  transform: scale(1.045);
+  z-index: 1;
+}
+#generated-samples .mirage-filmstrip-thumb.is-selected,
+#generated-samples .mirage-filmstrip-thumb.is-selected:hover {
+  transform: scale(1.20);
+  z-index: 2;
+}
+#generated-samples .mirage-filmstrip-thumb-frame {
+  border-radius: 11px;
+  aspect-ratio: 16 / 9;
+}
+#generated-samples .mirage-filmstrip-thumb.is-selected .mirage-filmstrip-thumb-frame {
+  box-shadow: 0 0 0 2px #778a9c, 0 6px 18px rgba(35, 47, 62, .26);
+}
+#generated-samples .mirage-filmstrip-homebar {
+  bottom: 5px;
+  width: 38px;
+  height: 4px;
+}
+#generated-samples .mirage-filmstrip-thumb-caption {
+  padding-top: .34rem;
+  font-size: .71rem;
+  line-height: 1.4;
+}
+#generated-samples .mirage-filmstrip-scroll {
+  left: 50%;
+  top: auto;
+  right: auto;
+  width: 100%;
+  height: 29px;
+  margin: 0;
+  transform: translateX(-50%);
+  background: #fbfcfe;
+  font-size: 1.5rem;
+  line-height: 1;
+  border-radius: 0;
+  z-index: 4;
+}
+#generated-samples .mirage-filmstrip-prev { top: 1px; bottom: auto; }
+#generated-samples .mirage-filmstrip-next { bottom: 1px; top: auto; }
+#generated-samples .mirage-filmstrip-footer { grid-area: foot; }
+
+/* Smaller findings section: clean statements rather than three-level cards. */
+.mirage-findings-section .mirage-findings-list {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 3vw, 2.5rem);
+  row-gap: 0;
+}
+.mirage-findings-section .mirage-finding-line {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: start;
+  column-gap: .55rem;
+  padding: 1.1rem 0 1.15rem;
+  border-top: 1px solid #e5e8ed;
+}
+.mirage-findings-section .mirage-finding-index {
+  font-size: .78rem;
+  color: #7f8b99;
+  font-variant-numeric: tabular-nums;
+  padding-top: .17rem;
+}
+.mirage-findings-section .mirage-finding-line p {
+  font-size: .96rem;
+  color: #51606f;
+  line-height: 1.7;
+  margin: 0;
+  text-align: left;
+}
+.mirage-findings-section .mirage-finding-line strong {
+  color: #2c3847;
+  font-weight: 650;
+}
+@media (max-width: 740px) {
+  #generated-samples .mirage-filmstrip-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+  }
+  #generated-samples .mirage-filmstrip-stage { order: 0; width: 100%; }
+  #generated-samples .mirage-filmstrip-rail {
+    order: 1;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    padding: 0 31px;
+    border-radius: 12px;
+  }
+  #generated-samples .mirage-filmstrip-strip {
+    position: relative;
+    inset: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: .85rem;
+    padding: 14px 12px;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+  }
+  #generated-samples .mirage-filmstrip-thumb {
+    flex: 0 0 130px;
+    width: 130px;
+    align-self: auto;
+  }
+  #generated-samples .mirage-filmstrip-thumb.is-selected,
+  #generated-samples .mirage-filmstrip-thumb.is-selected:hover { transform: scale(1.13); }
+  #generated-samples .mirage-filmstrip-scroll {
+    top: 50%; bottom: auto;
+    width: 29px; height: 100%;
+    transform: translateY(-50%);
+  }
+  #generated-samples .mirage-filmstrip-prev { left: 0; right: auto; }
+  #generated-samples .mirage-filmstrip-next { left: auto; right: 0; }
+  #generated-samples .mirage-filmstrip-footer { order: 2; }
+  .mirage-findings-section .mirage-findings-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) {
+  #generated-samples .mirage-filmstrip-thumb { flex-basis: 112px; width: 112px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #generated-samples .mirage-filmstrip-thumb { transition: none; }
+}
