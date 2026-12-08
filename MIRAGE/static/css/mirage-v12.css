@@ -1,0 +1,24 @@
+/* MIRAGE v12: subtle table separators and refined generated sample captions. */
+/* 2px -> 1.5px; the merged group header keeps the same rule. */
+.table-scroll .results-table tbody tr.mirage-modality-end > td,
+.table-scroll .results-table tbody td.mirage-modality-merged {
+  border-bottom: 1.5px solid #aeb9c6 !important;
+}
+
+/* Desktop's old inter-tile gap was 1.05rem. New = 75% = 0.7875rem.
+   This is the space between one label and the next thumbnail image;
+   the label's own image spacing stays unchanged. */
+@media (min-width: 741px) {
+  #generated-samples .mirage-filmstrip-strip { gap: 0.7875rem; }
+}
+
+/* Ordinary dark body color, including the sample counter. */
+#generated-samples .mirage-filmstrip-footer,
+#generated-samples .mirage-filmstrip-current,
+#generated-samples .mirage-filmstrip-count {
+  color: #363636;
+}
+#generated-samples .mirage-filmstrip-short-caption {
+  font-style: italic;
+  color: inherit;
+}

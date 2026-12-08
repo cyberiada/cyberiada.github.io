@@ -1,0 +1,68 @@
+/* MIRAGE v15: video gallery captions match the audio conditioning prompt panel. */
+#generated-samples .mirage-filmstrip-footer {
+  margin-top: 14px;
+  padding: 12px 17px;
+  border: 1px solid #e3e8ee;
+  border-radius: 14px;
+  background: #fbfcfd;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #344455;
+}
+#generated-samples .mirage-filmstrip-current {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 3px;
+  line-height: 1.35;
+}
+#generated-samples .mirage-filmstrip-prompt-label {
+  display: block;
+  color: #7c8998;
+  font-size: .69rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
+#generated-samples .mirage-filmstrip-short-caption {
+  font-size: .92rem;
+  line-height: 1.35;
+  font-style: italic;
+  font-weight: 400;
+  color: #344455;
+  overflow-wrap: anywhere;
+}
+#generated-samples .mirage-filmstrip-count {
+  align-self: center;
+  flex: 0 0 auto;
+  color: #344455;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 540px) {
+  #generated-samples .mirage-filmstrip-footer { padding: 12px; gap: 10px; }
+  #generated-samples .mirage-filmstrip-count { font-size: .75rem; }
+}
+
+/* Hide the filmstrip navigation arrows */
+#generated-samples .mirage-filmstrip-scroll {
+  display: none !important;
+}
+
+/* Reclaim the space previously reserved for the arrows */
+#generated-samples .mirage-filmstrip-strip {
+  inset: 12px 0;
+}
+
+@media (max-width: 740px) {
+  #generated-samples .mirage-filmstrip-rail {
+    padding: 0;
+  }
+
+  #generated-samples .mirage-filmstrip-strip {
+    inset: auto;
+  }
+}

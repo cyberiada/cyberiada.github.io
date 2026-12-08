@@ -1,0 +1,256 @@
+/* MIRAGE Gallery v29 — sample selector -> conditioning prompt -> generated videos.
+ * Loaded last intentionally: replaces v5's vertical desktop rail while retaining the page's light style.
+ */
+#generated-samples .mirage-filmstrip-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas: "rail" "foot" "stage";
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+}
+
+#generated-samples .mirage-filmstrip-stage {
+  grid-area: stage;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: auto !important;
+  overflow: visible;
+  align-items: stretch;
+  justify-content: flex-start;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#generated-samples .mirage-viewer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  width: 100%;
+  align-items: start;
+}
+#generated-samples .mirage-viewer.is-depth-only {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#generated-samples .mirage-viewer.is-depth-only .mirage-media-card {
+  width: min(62%, 600px);
+}
+#generated-samples .mirage-media-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e1e6ec;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(27, 40, 57, .055);
+}
+#generated-samples .mirage-media-card[hidden] { display: none !important; }
+#generated-samples .mirage-media-surface {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #fff;
+  overflow: hidden;
+}
+#generated-samples .mirage-media-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+#generated-samples .mirage-media-video[hidden] { display: none !important; }
+#generated-samples .mirage-media-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 18px 27px;
+  background: #fbfcfd;
+  text-align: center;
+  color: #8190a0;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+#generated-samples .mirage-media-status[hidden] { display: none !important; }
+#generated-samples .mirage-media-status strong {
+  font-size: .85rem;
+  font-weight: 650;
+  color: #586777;
+}
+#generated-samples .mirage-media-empty-glyph {
+  display: block;
+  font-size: 2.3rem;
+  font-weight: 300;
+  line-height: 1;
+  color: #bdc7d1;
+}
+#generated-samples .mirage-media-status .mirage-filmstrip-spinner {
+  margin: 0 0 2px;
+}
+
+/* The prompt keeps the previous v15 typography and card appearance. */
+#generated-samples .mirage-filmstrip-footer {
+  grid-area: foot;
+  margin-top: 0;
+  padding: 14px 18px;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e0e6ed;
+  border-radius: 14px;
+  background: #fbfcfd;
+  box-shadow: none;
+}
+#generated-samples .mirage-filmstrip-current { min-width: 0; }
+#generated-samples .mirage-filmstrip-count { color: #758292; }
+
+/* Filmstrip: horizontal at every viewport size. Never inherit v5's absolute vertical layout. */
+#generated-samples .mirage-filmstrip-rail {
+  grid-area: rail;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e2e7ed;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(28, 41, 58, .035);
+}
+#generated-samples .mirage-filmstrip-rail[hidden] { display: none !important; }
+#generated-samples .mirage-filmstrip-strip {
+  position: relative;
+  inset: auto !important;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 24px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c5cfd9 transparent;
+  padding: 10px 16px 3px;
+}
+#generated-samples .mirage-filmstrip-strip::-webkit-scrollbar { width: auto; height: 5px; }
+#generated-samples .mirage-filmstrip-thumb {
+  position: relative;
+  flex: 0 0 158px;
+  width: 158px;
+  max-width: none;
+  min-width: 0;
+  align-self: center;
+  padding: 2px 2px 2px;
+  transform: translateY(0) scale(1);
+  transform-origin: center center;
+  transition: flex-basis .25s cubic-bezier(.2,.75,.25,1),
+              width .25s cubic-bezier(.2,.75,.25,1),
+              transform .25s ease, color .25s ease;
+  scroll-snap-align: center;
+  z-index: 0;
+}
+#generated-samples .mirage-filmstrip-thumb:hover {
+  transform: translateY(-2px);
+  z-index: 2;
+}
+#generated-samples .mirage-filmstrip-thumb.is-selected,
+#generated-samples .mirage-filmstrip-thumb.is-selected:hover {
+  flex-basis: 230px;
+  width: 230px;
+  transform: translateY(-1px) scale(1);
+  color: #2f4052;
+  z-index: 3;
+}
+#generated-samples .mirage-filmstrip-thumb-frame {
+  border-radius: 10px;
+  border: 2px solid transparent;
+  aspect-ratio: 16 / 9;
+}
+#generated-samples .mirage-filmstrip-thumb.is-selected .mirage-filmstrip-thumb-frame {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px #8396aa, 0 5px 18px rgba(29, 43, 60, .19);
+}
+#generated-samples .mirage-filmstrip-thumb-caption {
+  display: block;
+  padding-top: .32rem;
+  font-size: .76rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: normal;
+  text-wrap: balance;
+  color: inherit;
+}
+/* Keep v15's hidden navigation buttons; users can wheel/trackpad/drag-scroll. */
+#generated-samples .mirage-filmstrip-scroll { display: none !important; }
+
+@media (max-width: 740px) {
+  #generated-samples .mirage-filmstrip-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "rail" "foot" "stage";
+    gap: 11px;
+  }
+  #generated-samples .mirage-viewer { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #generated-samples .mirage-viewer.is-depth-only .mirage-media-card { width: 100%; }
+  #generated-samples .mirage-filmstrip-stage { order: unset; }
+  #generated-samples .mirage-filmstrip-rail { order: unset; width: 100%; padding: 0; }
+  #generated-samples .mirage-filmstrip-footer { order: unset; }
+  #generated-samples .mirage-filmstrip-strip {
+    position: relative;
+    inset: auto !important;
+    flex-direction: row;
+    gap: 12px;
+    padding: 10px 12px 3px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  #generated-samples .mirage-filmstrip-thumb { flex: 0 0 129px; width: 129px; }
+  #generated-samples .mirage-filmstrip-thumb.is-selected,
+  #generated-samples .mirage-filmstrip-thumb.is-selected:hover {
+    flex-basis: 186px;
+    width: 186px;
+    transform: translateY(-2px) scale(1);
+  }
+}
+@media (max-width: 420px) {
+  #generated-samples .mirage-filmstrip-thumb { flex-basis: 117px; width: 117px; }
+  #generated-samples .mirage-filmstrip-thumb.is-selected,
+  #generated-samples .mirage-filmstrip-thumb.is-selected:hover { flex-basis: 170px; width: 170px; }
+  #generated-samples .mirage-media-status { padding: 10px 13px; }
+  #generated-samples .mirage-filmstrip-footer { padding: 12px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #generated-samples .mirage-filmstrip-thumb { transition: none; }
+  #generated-samples .mirage-filmstrip-strip { scroll-behavior: auto; }
+}
+
+/* Fill depth panels without changing their container dimensions */
+#generated-samples .mirage-viewer > .mirage-media-card:first-child .mirage-media-video {
+    object-fit: cover;
+    object-position: center;
+}

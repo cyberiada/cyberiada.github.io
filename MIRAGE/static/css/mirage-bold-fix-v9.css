@@ -1,0 +1,13 @@
+/* MIRAGE v9: ensure inline emphasis uses an actual bold weight.
+   Loaded after all existing page styles. */
+html body strong,
+html body b {
+  font-weight: 700 !important;
+  font-synthesis: weight;
+}
+
+/* Stronger emphasis for the four Key takeaways introductions. */
+html body .mirage-findings-section .mirage-finding-line p strong {
+  font-weight: 800 !important;
+  color: #202a36;
+}

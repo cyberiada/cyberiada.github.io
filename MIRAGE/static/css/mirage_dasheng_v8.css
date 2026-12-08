@@ -1,0 +1,147 @@
+/* MIRAGE Dasheng (Audio): independent compact layout, no video stage or filmstrip. */
+#generated-samples .mirage-audio-gallery {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+#generated-samples .mirage-audio-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+#generated-samples .mirage-audio-tile {
+  min-width: 0;
+  min-height: 99px;
+  border-radius: 14px;
+  border: 1px solid #e3e8ee;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(31, 43, 57, .035);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 8px 12px;
+  color: #3e4d5d;
+  font: inherit;
+  text-align: center;
+  line-height: 1.35;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+#generated-samples .mirage-audio-tile .mirage-audio-emoji {
+  font-size: 1.7rem;
+  line-height: 1.25;
+}
+#generated-samples .mirage-audio-tile-title {
+  font-size: .88rem;
+  font-weight: 550;
+  white-space: normal;
+}
+#generated-samples .mirage-audio-tile.is-selected {
+  background: #f6f8fa;
+  border-color: #76899c;
+  box-shadow: 0 0 0 1px #76899c, 0 5px 17px rgba(40, 52, 68, .09);
+  transform: translateY(-2px);
+  cursor: pointer;
+}
+#generated-samples .mirage-audio-tile.is-selected:focus-visible {
+  outline: 3px solid #8eb6ea;
+  outline-offset: 3px;
+}
+#generated-samples .mirage-audio-tile.is-placeholder {
+  color: #8b95a0;
+  background: #fbfbfc;
+  cursor: not-allowed;
+  opacity: .78;
+}
+#generated-samples .mirage-audio-playbar {
+  margin-top: 14px;
+  border-radius: 14px;
+  border: 1px solid #e3e8ee;
+  background: #fbfcfd;
+  padding: 12px 17px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 360px);
+  align-items: center;
+  column-gap: 18px;
+}
+#generated-samples .mirage-audio-small-label {
+  display: block;
+  color: #7c8998;
+  font-size: .69rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .065em;
+  margin-bottom: 3px;
+}
+#generated-samples .mirage-audio-caption-text {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.35;
+  color: #344455;
+  text-align: left;
+  font-style: italic;
+}
+#generated-samples .mirage-audio-player-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: flex-end;
+  min-width: 0;
+}
+#generated-samples .mirage-audio-player {
+  display: block;
+  width: 100%;
+  height: 39px;
+  max-width: 300px;
+  min-width: 0;
+}
+#generated-samples .mirage-audio-player[aria-disabled="true"] {
+  opacity: .53;
+  pointer-events: none;
+}
+#generated-samples .mirage-audio-status {
+  flex: 0 0 auto;
+  font-size: .7rem;
+  line-height: 1.2;
+  color: #8c97a4;
+  text-align: right;
+  max-width: 75px;
+}
+@media (max-width: 740px) {
+  #generated-samples .mirage-audio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #generated-samples .mirage-audio-tile { min-height: 90px; }
+  #generated-samples .mirage-audio-playbar { grid-template-columns: 1fr; row-gap: 10px; padding: 12px; }
+  #generated-samples .mirage-audio-player-group { justify-content: flex-start; }
+  #generated-samples .mirage-audio-status { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #generated-samples .mirage-audio-tile { transition: none; transform: none; }
+}
+
+/* MIRAGE v13: all WAV tiles interactive */
+#generated-samples .mirage-audio-tile:not(.is-placeholder) { cursor: pointer; }
+#generated-samples .mirage-audio-tile:focus-visible {
+  outline: 3px solid #8eb6ea;
+  outline-offset: 3px;
+}
+
+/* MIRAGE v14: wider player, no WAV/duration badge */
+#generated-samples .mirage-audio-playbar {
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+}
+#generated-samples .mirage-audio-player-group {
+  width: 100%;
+  min-width: 0;
+  justify-content: stretch;
+}
+#generated-samples .mirage-audio-player {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#generated-samples .mirage-audio-status { display: none !important; }
+@media (max-width: 740px) {
+  #generated-samples .mirage-audio-playbar { grid-template-columns: minmax(0, 1fr); }
+}
